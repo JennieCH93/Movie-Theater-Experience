@@ -1,2 +1,233 @@
 # Movie-Theater-Experience
 Group project for CIS 116
+import random
+movies = {
+    "DUNE: 3": { 
+        "IMAX" : {
+            "1:00 PM": list(range(1, 51)), 
+            "4:00 PM": list(range(1, 51)),
+            "7:00 PM": list(range(1, 51)), 
+            "10:00 PM": list(range(1, 51))
+        }, 
+        "3D": {
+            "4:15 PM": list(range(1, 51)), 
+            "8:20 PM": list(range(1, 51))
+        }, 
+        "STANDARD" : {
+            "10:30 AM": list(range(1, 51)), 
+            "1:15 PM": list(range(1, 51)), 
+            "4:15 PM": list(range(1, 51)),
+            "7:00 PM": list(range(1, 51)),
+            "11:30 PM": list(range(1, 51))
+        }, 
+        "RECLINERS" : {
+            "3:30 PM": list(range(1, 51)), 
+            "4:45 PM": list(range(1, 51)), 
+            "5:55 PM": list(range(1, 51)),
+            "7:05 PM": list(range(1, 51)),
+            "8:45 PM": list(range(1, 51)),
+            "10:35 PM": list(range(1, 51))
+            }},
+    "AVENGERS: DOOMSDAY": { 
+        "IMAX" : {
+            "10:30 AM": list(range(1, 51)),
+            "1:15 PM": list(range(1, 51)),
+            "4:15 PM": list(range(1, 51)),
+            "7:00 PM": list(range(1, 51)),
+            "11:30 PM": list(range(1, 51))
+            }, 
+        "3D" : {
+            "9:15 AM": list(range(1, 51)), 
+            "2:20 PM": list(range(1, 51)), 
+            "5:55 PM": list(range(1, 51)),
+            "11:15 PM": list(range(1, 51)),
+            "11:30 PM": list(range(1, 51))
+            }, 
+        "RECLINERS" : {
+            "8:00 AM": list(range(1, 51)),
+            "12:10 PM": list(range(1, 51)),
+            "4:20 PM": list(range(1, 51)),
+            "8:30 PM": list(range(1, 51)),
+            "11:55 PM": list(range(1, 51))
+            }},
+    "ELF": { 
+        "STANDARD": {
+            "9:15 AM": list(range(1, 51)), 
+            "2:45 PM": list(range(1, 51)), 
+            "6:05 PM": list(range(1, 51))
+            }, 
+        "RECLINERS" : {
+            "2:15 PM": list(range(1, 51)), 
+            "5:30 PM": list(range(1, 51)), 
+            "6:00 PM": list(range(1, 51))
+            }},
+    "THE ODYSSEY": {
+        "IMAX" : {
+            "3:45 PM": list(range(1, 51)),
+            "7:00 PM": list(range(1, 51)),
+            "10:00 PM": list(range(1, 51))
+            }, 
+        "3D": {
+            "10:15 AM": list(range(1, 51)),
+            "1:35 PM": list(range(1, 51)), 
+            "4:45 PM": list(range(1, 51)),
+            "7:30 PM": list(range(1, 51)),
+            "11:05 PM": list(range(1, 51))
+                  }, 
+        "RECLINERS" : {
+            "9:50 AM": list(range(1, 51)),
+            "2:10 PM": list(range(1, 51)), 
+            "5:50 PM": list(range(1, 51)),
+            "8:25 PM": list(range(1, 51)),
+            "11:30 PM": list(range(1, 51))
+            }, 
+        "STANDARD" : {
+            "9:00 AM": list(range(1, 51)), 
+            "12:10 PM": list(range(1, 51)), 
+            "3:25 PM": list(range(1, 51)),
+            "6:40 PM": list(range(1, 51)),
+            "10:15 PM": list(range(1, 51))
+            }}, 
+    "SPIDER MAN: BRAND NEW DAY": {
+        "3D" :{
+            "2:20 PM": list(range(1, 51)),
+            "5:55 PM": list(range(1, 51)),
+            "8:35 PM": list(range(1, 51)),
+            "11:30 PM": list(range(1, 51))
+            }, 
+        "RECLINERS" : {
+            "10:10 AM": list(range(1, 51)), 
+            "1:10 PM": list(range(1, 51)), 
+            "4:40 PM": list(range(1, 51)),
+            "7:00 PM": list(range(1, 51)),
+            "11:10 PM": list(range(1, 51))
+            }, 
+        "STANDARD" : {
+            "8:45 AM": list(range(1, 51)),
+            "12:10 PM": list(range(1, 51)),
+            "2:55 PM": list(range(1, 51)),
+            "6:30 PM": list(range(1, 51)),
+            "9:45 PM": list(range(1, 51))
+            }}
+}
+
+ticket_prices = {
+    "IMAX":20.00,
+    "3D": 17.50,
+    "RECLINERS": 15.00,
+    "STANDARD": 12.50
+}
+
+def choose_movie(movies):
+    print("Welcome to the movie theatre. Here are the current movies playing")
+    for movie in movies:
+        print(movie)
+    movie_choice = input("What movie would you like to see?\n").upper()
+    while movie_choice not in movies and movie_choice != "EXIT":
+        movie_choice = input(f"{movie_choice} is not currently being shown. Please choose another movie or enter 'EXIT' ").upper()
+    return movie_choice
+
+def choose_format(movie_choice,movies):
+    print(f"{movie_choice} is currently being shown in: ")
+    for format in movies[movie_choice]:
+        print(format)
+    format_choice = input(f"Choose the format you would like to see {movie_choice} in or enter 'EXIT' to go to the previous menu\n").upper()
+    while format_choice not in movies[movie_choice] and format_choice != "EXIT":
+        format_choice = input(f"{format_choice} is an invalid format. Please enter a valid format or enter 'EXIT' to go to the previous menu ").upper()
+    return format_choice
+
+def choose_time(movie_choice,format_choice, movies):
+    print(f"{movie_choice} is being shown in {format_choice} at:")
+    for times in movies[movie_choice][format_choice]:
+        print(times)
+    time_choice =  input(f"What time would you like to see {movie_choice} in {format_choice} or enter 'EXIT' to return to the main movie menu\n").upper()
+    while time_choice not in movies[movie_choice][format_choice] and time_choice != "EXIT":
+        time_choice =  input(f"{time_choice} is an invalid time. Enter a valid time to see {movie_choice} in {format_choice} or enter 'EXIT' to return to the main movie menu ").upper()
+    return time_choice
+
+def seat_map(available_seats):
+    seat = 1
+    for row in range(5):
+        for col in range (10):
+            if seat in available_seats:
+                print(f"{seat:2}",end=" ")
+            else:
+                print("XX", end=" ")
+            seat +=1
+        print()
+    return available_seats
+
+def tickets(available_list):
+    chosen_tickets = int(input("How many tickets would you like to purchase?\n"))
+    while chosen_tickets < 1 or chosen_tickets > len(available_list):
+       chosen_tickets = int(input(f"Please choose a number of tickets between 1 and {len(available_list)} \n")) 
+    selected = []
+    for ticket in range(chosen_tickets):
+        seat = int(input(f"Select seat {ticket + 1}: "))
+        while seat not in available_list or seat in selected:
+            seat =int(input("That seat is not available. Please choose another seat: "))
+        selected.append(seat)
+    for seat in selected:
+        available_list.remove(seat)
+    return selected
+
+def calculate_ticket_cost(selected,format_choice):
+    price_per_ticket = ticket_prices[format_choice]
+    service_fee = len(selected) * 2.5
+    total_ticket_cost_before_tax = (price_per_ticket * len(selected)) + service_fee
+    tax = (total_ticket_cost_before_tax * .087)
+    total_cost = total_ticket_cost_before_tax + tax
+    return total_cost
+
+def movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost):
+    service_fee = len(selected) * 2.5
+    print("")
+    print("============================================")
+    print("               Order Summary                ")
+    print("============================================")
+    print("")
+    print("MOVIE INFORMATION:\n")
+    print(f"Movie: {movie_choice}")
+    print(f"Format: {format_choice}")
+    print(f"Time: {time_choice}")
+    print(f"Tickets: {len(selected)}")
+    print(f"Seat numbers: {selected}")
+    print(f"Service fee: {len(selected)} x $2.50 = ${service_fee:.2f}")
+    print(f"Tickets total: ${total_cost:.2f}")
+    print("")
+
+def final_menu():
+    print("what would you like to do next?")
+    print("1. Visit the concession stand")
+    print("2. Buy tickets for another movie")
+    print("3. Exit the program")
+    final_input = input("Enter option '1', '2', or '3' to proceed: ")
+    while final_input not in ["1","2","3"]:
+        final_input = input("Enter a valid option. Please enter '1', '2', or '3'")
+    return final_input
+
+movie_choice = ""
+while movie_choice != "EXIT":
+    movie_choice = choose_movie(movies)
+    if movie_choice != "EXIT": 
+        print(f"\nYou have selected {movie_choice} \n ")
+        format_choice = choose_format(movie_choice,movies)
+        if format_choice != "EXIT":
+            print(f"\nYour current selection is {movie_choice} in {format_choice}\n")
+            time_choice = choose_time(movie_choice,format_choice,movies)
+            if time_choice != "EXIT":
+                print(f"Your current selection is {movie_choice} in {format_choice} at {time_choice}\n")
+                available_seats = movies[movie_choice][format_choice][time_choice]
+                seat_map(available_seats)
+                selected = tickets(available_seats)
+                total_cost = calculate_ticket_cost(selected, format_choice)
+                movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost)
+                choice = final_menu()
+                if choice == "1":
+                elif choice == "2":
+                    print("Pick another movie:")
+                elif choice == "3":
+                    movie_choice = "EXIT"
+
+print("Thanks for visiting!")
+
