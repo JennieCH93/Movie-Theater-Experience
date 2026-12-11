@@ -1,5 +1,5 @@
 import random
-
+import halloway_jennie_capstone
 movies = {
     "DUNE: 3": { 
         "IMAX" : {
@@ -223,7 +223,8 @@ while movie_choice != "EXIT":
                 movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost)
                 choice = final_menu()
                 if choice == "1":
-                    print()#go to conecession stand page
+                    halloway_jennie_capstone.order_food(food)
+                    halloway_jennie_capstone.total_money(total_cost_food, ticket_total)#go to conecession stand page
                 elif choice == "2":
                     print("Pick another movie:")
                 elif choice == "3":
