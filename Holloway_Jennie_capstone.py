@@ -293,8 +293,8 @@ def total_money(total_cost_food,total_cost,selected,movie_choice,format_choice,f
     total = total_cost_food + total_cost
     print(f"Your have purchased {selected} tickets to {movie_choice} in {format_choice} format, and {food}. You will need ${total:.2f} for this visit.")
 
-movie_choice = ""
-while movie_choice != "EXIT":
+movie_choice = "" #Creates an empty string that allows for the while function below to start
+while movie_choice != "EXIT": 
     movie_choice = choose_movie(movies)
     if movie_choice != "EXIT": 
         print(f"\nYou have selected {movie_choice} \n ")
@@ -313,6 +313,9 @@ while movie_choice != "EXIT":
                 if choice == "1":
                     total_cost_food,food = order_food()
                     total_money(total_cost_food,total_cost,selected,movie_choice,format_choice,food)
+                    choice = input("\nWould you like to purchase more movie tickets? (Y/N): ")
+                    if choice.upper() == "N":
+                        movie_choice = "EXIT"
                 elif choice == "2":
                     print("Returning to main movie menu:")
                 elif choice == "3":
