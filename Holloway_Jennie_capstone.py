@@ -204,7 +204,7 @@ def final_menu():
     return final_input
 
 # This is the concession stand function
-def order_food(food):
+def order_food():
     choice1 = int(input("Choose 1 for combos or 2 for select individual item: "))
     total_cost_food = 0
     
@@ -248,6 +248,8 @@ def order_food(food):
             pick = int(input("Pick a combo number: "))
             if 1 <= pick <= len(combo_names):
                 qty = int(input("How many? "))
+                while qty < 1:
+                    qty = int(input("Please enter a quantity greater than 0: "))
                 cost = combo_prices[pick - 1] * qty
                 total_cost_food = total_cost_food + cost
                 food.append(combo_names[pick - 1])
@@ -265,6 +267,8 @@ def order_food(food):
             pick = int(input("Pick an item number: "))
             if 1 <= pick <= len(item_names):
                 qty = int(input("How many? "))
+                while qty < 1:
+                    qty = int(input("Please enter a quantity greater than 0: "))
                 cost = item_prices[pick - 1] * qty
                 total_cost_food = total_cost_food + cost
                 food.append(item_names[pick - 1])
@@ -306,14 +310,14 @@ while movie_choice != "EXIT":
                 movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost)
                 choice = final_menu()
                 if choice == "1":
-                    total_cost_food,food = order_food(food)
+                    total_cost_food,food = order_food()
                     total_money(total_cost_food,total_cost,selected,movie_choice,format_choice,food)
                 elif choice == "2":
-                    print("Pick another movie:")
+                    print("Returning to main movie menu:")
                 elif choice == "3":
                     movie_choice = "EXIT"
 
-    print("Thanks for visiting!")
+print("Thanks for visiting!")
 
 
 
