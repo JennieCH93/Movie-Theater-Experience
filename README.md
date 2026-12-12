@@ -10,4 +10,16 @@ Cooper Frieden: Responsible for creating the movie selection system that include
 
 Jennie Holloway: Responsible for creating the concession menu that includes combos and individual items. Also responsible for calculating the total costs at the end of the program
 
-Python version:
+Python version: 3.14.7
+
+To run the program, download the 'Holloway_Jennie_Capstone.py" file and open it in a python editor like Virtual Studio Code. This is final main code that contains both of our parts put together.
+
+halloway_jennie_capstone.py is the only file necessary to run the program. There are no external files that are vital to the program running. The README.md file is the general overview of the program.
+
+To use the program, the user will need to choose a movie, format, time, number of seats, seat numbers. Optional uses are going to the concession stands or buying more movie tickets. 
+
+A known limitation to the program is that it is case sensitive. The user also cannot skip straight to the concession page. The program also does not save chosen seats to a file, so the theatre seat map resets every time the program restarts. Another limitation is that the program relies heavily on numbers as inputs and sometimes strings or characters can cause the program to crash. This program also just gives a general idea of what a movie theatre experience would look like but is not specific to any movies or theatre so there may be some varibility.
+
+
+
+
