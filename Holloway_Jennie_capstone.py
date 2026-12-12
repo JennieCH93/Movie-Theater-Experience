@@ -203,9 +203,12 @@ def final_menu():
         final_input = input("Enter a valid option. Please enter '1', '2', or '3'")
     return final_input
 
+# This is the concession stand function
 def order_food(food):
-    choice1 = int(input("Choose 1 for combos or 2 for select individual item"))
+    choice1 = int(input("Choose 1 for combos or 2 for select individual item: "))
     total_cost_food = 0
+    
+    #Regular menu
     individual_options = {
         "Large Popcorn": 10.00, 
         "Medium Popcorn": 8.00, 
@@ -217,6 +220,8 @@ def order_food(food):
         "Hot Dog": 5.50,
         "Candy": 4.25
         }
+    
+    #Combo menu
     combos = {
         "Combo #1 (1 Large Popcorn, 2 Large Drinks, 1 Candy)": 25.00,
         "Combo #2 (1 Large Popcorn, 2 Large Drinks)": 22.00,
@@ -231,6 +236,8 @@ def order_food(food):
     combo_names = list(combos.keys())
     combo_prices = list(combos.values())
     keep_going = True
+
+    #For ordering combos
     while keep_going:
         if choice1 == 1:
             index = 0
@@ -248,6 +255,7 @@ def order_food(food):
             else:
                 print("Invalid combo number.")
 
+        #For ordering regular menu
         elif choice1 == 2:
             index = 0
             while index < len(item_names):
@@ -275,9 +283,10 @@ def order_food(food):
 
     return total_cost_food, food
 
-def total_money(total_cost_food,ticket_total,selected,movie_choice,format_choice,food):
-    total_cost = total_cost_food + ticket_toal
-    print(f"Your have purchased {selected} tickets to {movie_choice} in {format_choice} format, and {food}. You will need ${total_cost:.2f} for this visit.")
+#Calculates total cost of visit, and sums up order
+def total_money(total_cost_food,total_cost,selected,movie_choice,format_choice,food):
+    total = total_cost_food + total_cost
+    print(f"Your have purchased {selected} tickets to {movie_choice} in {format_choice} format, and {food}. You will need ${total:.2f} for this visit.")
 
 movie_choice = ""
 while movie_choice != "EXIT":
@@ -297,9 +306,8 @@ while movie_choice != "EXIT":
                 movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost)
                 choice = final_menu()
                 if choice == "1":
-                    food = []
-                    order_food(food)
-                    total_money(total_cost_food,ticket_total,selected,movie_choice,format_choice,food)
+                    total_cost_food,food = order_food(food)
+                    total_money(total_cost_food,total_cost,selected,movie_choice,format_choice,food)
                 elif choice == "2":
                     print("Pick another movie:")
                 elif choice == "3":
