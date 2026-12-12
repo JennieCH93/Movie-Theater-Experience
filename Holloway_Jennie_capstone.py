@@ -1,3 +1,4 @@
+#Creates a dictionary for 5 movies, then gives formats for each movie, times for each movie, and a range of 50 seats per theatre
 movies = {
     "DUNE: 3": { 
         "IMAX" : {
@@ -107,76 +108,76 @@ movies = {
             "9:45 PM": list(range(1, 51))
             }}
 }
-
+#Creates a dictionary for the prices of each movie format
 ticket_prices = {
     "IMAX":20.00,
     "3D": 17.50,
     "RECLINERS": 15.00,
     "STANDARD": 12.50
 }
-
+#The choose_movie function is where the user is prompted to select a movie from the 'movies' dictionary.
 def choose_movie(movies):
     print("Welcome to the movie theatre. Here are the current movies playing")
-    for movie in movies:
+    for movie in movies: #displays each movie in the dictionary
         print(movie)
     movie_choice = input("What movie would you like to see?\n").upper()
-    while movie_choice not in movies and movie_choice != "EXIT":
+    while movie_choice not in movies and movie_choice != "EXIT": #checks the user input to see if the movie is in the dictionary or if the user inputs 'EXIT' to quit the program
         movie_choice = input(f"{movie_choice} is not currently being shown. Please choose another movie or enter 'EXIT' ").upper()
     return movie_choice
 
-def choose_format(movie_choice,movies):
+def choose_format(movie_choice,movies): #The choose_format function prints the formats for the movie_choice that was chosen in the choose_movie function
     print(f"{movie_choice} is currently being shown in: ")
-    for format in movies[movie_choice]:
+    for format in movies[movie_choice]: #Goes through the 'movies' dictionary and prints the formts the match with movie_choice
         print(format)
     format_choice = input(f"Choose the format you would like to see {movie_choice} in or enter 'EXIT' to go to the previous menu\n").upper()
-    while format_choice not in movies[movie_choice] and format_choice != "EXIT":
+    while format_choice not in movies[movie_choice] and format_choice != "EXIT": #Checks to see if the input is in the dictionary for formats of movie_choice
         format_choice = input(f"{format_choice} is an invalid format. Please enter a valid format or enter 'EXIT' to go to the previous menu ").upper()
     return format_choice
 
-def choose_time(movie_choice,format_choice, movies):
+def choose_time(movie_choice,format_choice, movies): #The choose_time format finds the time in the embedded dictionary for the chosen_movie and prompts the user to choose a time.
     print(f"{movie_choice} is being shown in {format_choice} at:")
-    for times in movies[movie_choice][format_choice]:
+    for times in movies[movie_choice][format_choice]:#Goes throuugh the dictionary of formats for chosen_movie to display the times for the each
         print(times)
     time_choice =  input(f"What time would you like to see {movie_choice} in {format_choice} or enter 'EXIT' to return to the main movie menu\n").upper()
-    while time_choice not in movies[movie_choice][format_choice] and time_choice != "EXIT":
+    while time_choice not in movies[movie_choice][format_choice] and time_choice != "EXIT":#Makes sure the inputted time is in the dictionary of formats of chosen_movie
         time_choice =  input(f"{time_choice} is an invalid time. Enter a valid time to see {movie_choice} in {format_choice} or enter 'EXIT' to return to the main movie menu ").upper()
     return time_choice
 
-def seat_map(available_seats):
+def seat_map(available_seats): #Displays the seat map of a 5 row and 10 collumn theatre
     seat = 1
     for row in range(5):
         for col in range (10):
             if seat in available_seats:
-                print(f"{seat:2}",end=" ")
+                print(f"{seat:2}",end=" ") #Creates the proper spacing to evenly make the gird of seats
             else:
-                print("XX", end=" ")
+                print("XX", end=" ") #if seat has already been taken, then the number will be replaced with 'XX' to show that it can not be picked again
             seat +=1
         print()
     return available_seats
 
-def tickets(available_list):
+def tickets(available_list): #The tickets(availabe_list) function askes the user to choose how many tickets they want then select the seat numbers from the gird made in the seat_map function
     chosen_tickets = int(input("How many tickets would you like to purchase?\n"))
-    while chosen_tickets < 1 or chosen_tickets > len(available_list):
+    while chosen_tickets < 1 or chosen_tickets > len(available_list): #Checks to make sure that the user chose a valid number of tickets availiable
        chosen_tickets = int(input(f"Please choose a number of tickets between 1 and {len(available_list)} \n")) 
-    selected = []
-    for ticket in range(chosen_tickets):
+    selected = [] #creates a list that stores the seat number the user chose
+    for ticket in range(chosen_tickets): #Uses a for loop that reapeats for how many tickets the user inputed 
         seat = int(input(f"Select seat {ticket + 1}: "))
-        while seat not in available_list or seat in selected:
+        while seat not in available_list or seat in selected: #checks to make sure the ticket is in rang 1-50 and has not been taken already
             seat =int(input("That seat is not available. Please choose another seat: "))
-        selected.append(seat)
-    for seat in selected:
+        selected.append(seat) #adds the selected seats to the list of selected seats
+    for seat in selected: #Removes the chosen seats from this list so they can not be chosen again
         available_list.remove(seat)
     return selected
 
-def calculate_ticket_cost(selected,format_choice):
-    price_per_ticket = ticket_prices[format_choice]
-    service_fee = len(selected) * 2.5
-    total_ticket_cost_before_tax = (price_per_ticket * len(selected)) + service_fee
-    tax = (total_ticket_cost_before_tax * .087)
-    total_cost = total_ticket_cost_before_tax + tax
+def calculate_ticket_cost(selected,format_choice): #The calculate_ticket_cost function adds the ticket prices together with taxes andservice fees 
+    price_per_ticket = ticket_prices[format_choice] #Takes the number of tickets times the price per ticket for each format
+    service_fee = len(selected) * 2.5 #Adds $2.50 service feee per ticket
+    total_ticket_cost_before_tax = (price_per_ticket * len(selected)) + service_fee # Adds the ticket costs and service fees
+    tax = (total_ticket_cost_before_tax * .087) #Takes the total cost and multiplies it by 8.7% to account for taxes
+    total_cost = total_ticket_cost_before_tax + tax #Adds the total ticket costs with taxes to get a total costs for the tickets
     return total_cost
 
-def movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost):
+def movie_order_summary(movie_choice, format_choice, time_choice, selected, total_cost): #The movie_order_summary function prints all of the information gained from the functions above and compiles it into one print menu
     service_fee = len(selected) * 2.5
     print("")
     print("============================================")
@@ -193,13 +194,13 @@ def movie_order_summary(movie_choice, format_choice, time_choice, selected, tota
     print(f"Tickets total: ${total_cost:.2f}")
     print("")
 
-def final_menu():
+def final_menu(): #The final menu function is where the user will be propted to go after they have finished choosing tickets.
     print("what would you like to do next?")
-    print("1. Visit the concession stand")
-    print("2. Buy tickets for another movie")
-    print("3. Exit the program")
+    print("1. Visit the concession stand") #Users can go to the concession stand
+    print("2. Buy tickets for another movie")#USers can choose to get tickets for another or the same movie
+    print("3. Exit the program")#USers can choose to be done with the program
     final_input = input("Enter option '1', '2', or '3' to proceed: ")
-    while final_input not in ["1","2","3"]:
+    while final_input not in ["1","2","3"]: #CHecks to make sure the users input is valid
         final_input = input("Enter a valid option. Please enter '1', '2', or '3'")
     return final_input
 
